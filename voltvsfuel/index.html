@@ -6,6 +6,7 @@
 <title>VoltVsFuel – Comparez le coût réel de votre voiture</title>
 <meta name="description" content="Comparez le coût total d’une voiture électrique, hybride ou thermique : énergie, financement, entretien et revente, selon votre usage.">
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/analytics-consent.js" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -14,7 +15,7 @@
 <section class="hero">
 <div class="hero-copy">
 <p class="eyebrow"><span class="eyebrow-dot"></span>Votre comparateur TCO indépendant</p>
-<div class="hero-title"><img class="product-logo" src="../assets/voltvsfuel-logo.png" alt="Logo VoltVsFuel"><h1>Le prix d’achat n’est que le début.</h1></div>
+<div class="hero-title"><img class="product-logo" src="../assets/voltvsfuel-logo.png" alt="Logo VoltVsFuel"><h1>Le vrai coût de votre voiture, enfin dévoilé.</h1></div>
 <p class="hero-lead">Électrique, hybride ou thermique : découvrez ce que votre voiture pourrait réellement vous coûter, du premier kilomètre jusqu’à la revente.</p>
 <div class="hero-actions"><a class="btn" href="https://play.google.com/store/apps/details?id=com.cymenebula.voltvsfuel">Découvrir sur Google Play</a></div>
 <p class="hero-note">Sans compte. Vos simulations restent stockées sur votre appareil.</p>
@@ -58,11 +59,16 @@
 </div>
 </section>
 
-<section class="steps-section">
+<section class="steps-section" aria-labelledby="steps-title">
 <div class="section-intro">
-<p class="eyebrow">Simple comme 1, 2, 3</p>
-<h2>Votre prochain choix, éclairé.</h2>
+<p class="eyebrow">Un parcours guidé en six étapes</p>
+<h2 id="steps-title">De votre véhicule au résultat, étape par étape.</h2>
+<p>Renseignez vos véhicules et vos coûts, puis comparez leur budget réel sur la durée.</p>
 </div>
+<figure class="flow-visual">
+<img src="../assets/voltvsfuel-parcours.png" alt="Aperçu du parcours VoltVsFuel : véhicules, financement, énergie, fiscalité, entretien et résultats." width="1152" height="1020" loading="lazy">
+<figcaption>Véhicules · Financement · Énergie · Fiscalité · Entretien · Résultats</figcaption>
+</figure>
 <div class="steps-grid">
 <article class="step-card"><span class="step-number">01</span><h3>Décrivez votre quotidien</h3><p>Kilométrage annuel, durée de détention, trajets et habitudes de recharge : partez de votre réalité.</p></article>
 <article class="step-card"><span class="step-number">02</span><h3>Ajoutez vos véhicules</h3><p>Renseignez prix, consommation, financement, assurance, entretien et valeur de revente.</p></article>
@@ -91,7 +97,7 @@
 <a class="btn" href="https://play.google.com/store/apps/details?id=com.cymenebula.voltvsfuel">Découvrir VoltVsFuel</a>
 </section>
 </main>
-<footer>© 2026 CymeNebula · <a href="privacy.html">Politique de confidentialité</a> · <a href="../index.html">Accueil</a></footer>
+<footer>© 2026 CymeNebula · <a href="privacy.html">Politique de confidentialité</a> · <a href="../index.html">Accueil</a> · <a href="#analytics-consent" data-analytics-settings>Préférences cookies</a></footer>
 </div>
 </body>
 </html>
