@@ -8,17 +8,32 @@
     it: "Italiano",
   };
   const preferenceKey = "cyme-site-language";
+  const browserPreferenceKey = "cyme-site-browser-language";
   const parts = window.location.pathname.split("/").filter(Boolean);
   const currentLanguage = languages.includes(parts[0]) ? parts[0] : null;
 
-  function preferredLanguage() {
-    const saved = localStorage.getItem(preferenceKey);
-    if (languages.includes(saved)) return saved;
-
+  function browserPreferredLanguage() {
     for (const browserLanguage of navigator.languages || [navigator.language]) {
       const shortLanguage = (browserLanguage || "").toLowerCase().split("-")[0];
       if (languages.includes(shortLanguage)) return shortLanguage;
     }
+    return null;
+  }
+
+  function preferredLanguage() {
+    const saved = localStorage.getItem(preferenceKey);
+    const savedBrowserLanguage = localStorage.getItem(browserPreferenceKey);
+    const browserLanguage = browserPreferredLanguage();
+
+    if (
+      languages.includes(saved) &&
+      browserLanguage &&
+      savedBrowserLanguage === browserLanguage
+    ) {
+      return saved;
+    }
+    if (browserLanguage) return browserLanguage;
+    if (languages.includes(saved)) return saved;
     return "fr";
   }
 
@@ -44,6 +59,10 @@
   }
   selector.addEventListener("change", () => {
     localStorage.setItem(preferenceKey, selector.value);
+    const browserLanguage = browserPreferredLanguage();
+    if (browserLanguage) {
+      localStorage.setItem(browserPreferenceKey, browserLanguage);
+    }
     const route = parts.slice(1).join("/");
     const suffix = route
       ? `/${route}${window.location.pathname.endsWith("/") ? "/" : ""}`
